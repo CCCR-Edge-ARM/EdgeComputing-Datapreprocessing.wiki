@@ -27,15 +27,28 @@
     - 콘솔 환경 원격접속
     - Raspbian이 설치된 microSD안에 ssh의 이름을 가진 파일(확장자가 없어야함)을 추가
     - microSD를 라즈베리파이에 연결
-    - Raspbian의 IP로 ssh 통신 (같은 IP대역대여야 함)
+    - Raspbian의 IP로 ssh 접속 (같은 IP대역대여야 함)
 
 - VNC 연결
     - GUI 환경 원격접속
     - 라즈베리파이에는 Real VNC가 설치 되어있어 VNC활성화만 하면 VNC연결 가능
+    - VNC 활성화
+
+![1](https://user-images.githubusercontent.com/66814895/92720624-d3623600-f39f-11ea-825c-7ecf2fe1af2e.png)
+
+        터미널 창에서 raspi-config 입력 후 5.Interfacing Options 선택
+
+![2](https://user-images.githubusercontent.com/66814895/92720918-453a7f80-f3a0-11ea-82df-1e94df728315.png)
+
+        VNC를 선택하여 활성화
+<br>
+
+- 원격 접속을 할 기기에 [VNC Viewer](https://www.realvnc.com/en/connect/download/viewer/"VNC Viewer")를 설치
 
 ### 카메라 모듈 연결
-![KakaoTalk_20200910_184931024](https://user-images.githubusercontent.com/66814895/92713972-8e85d180-f396-11ea-8c9d-36c5c7a68fbf.jpg)
 - 사진의 빨간 원이 있는 부분을 들어올려 카메라의 연결부가 들어갈 수 있게 해줌
+![KakaoTalk_20200910_184931024](https://user-images.githubusercontent.com/66814895/92713972-8e85d180-f396-11ea-8c9d-36c5c7a68fbf.jpg)
 
-![KakaoTalk_20200910_184930567](https://user-images.githubusercontent.com/66814895/92714161-d278d680-f396-11ea-87bc-c99c314f1300.jpg)
 - 사진의 모습처럼 카메라 모듈 연결부의 파란색쪽이 라즈베리파이 연결부의 검은색쪽으로 한 후 연결하고 들어올렸던 부분을 눌러 고정
+![KakaoTalk_20200910_184930567](https://user-images.githubusercontent.com/66814895/92714161-d278d680-f396-11ea-87bc-c99c314f1300.jpg)
+
