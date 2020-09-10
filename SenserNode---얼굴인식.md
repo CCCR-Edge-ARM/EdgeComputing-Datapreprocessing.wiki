@@ -44,6 +44,9 @@
 <br>
 
 - 원격 접속을 할 기기에 [VNC Viewer](https://www.realvnc.com/en/connect/download/viewer/"VNC Viewer")를 설치
+- 라즈베리파이의 IP를 입력하여 원격접속
+
+![3](https://user-images.githubusercontent.com/66814895/92721903-c47c8300-f3a1-11ea-9b11-39c57d88acae.png)
 
 ### 카메라 모듈 연결
 - 사진의 빨간 원이 있는 부분을 들어올려 카메라의 연결부가 들어갈 수 있게 해줌
@@ -51,4 +54,10 @@
 
 - 사진의 모습처럼 카메라 모듈 연결부의 파란색쪽이 라즈베리파이 연결부의 검은색쪽으로 한 후 연결하고 들어올렸던 부분을 눌러 고정
 ![KakaoTalk_20200910_184930567](https://user-images.githubusercontent.com/66814895/92714161-d278d680-f396-11ea-87bc-c99c314f1300.jpg)
+
+- 터미널에 raspi-config 를 입력 후 카메라 활성화
+
+![1](https://user-images.githubusercontent.com/66814895/92720624-d3623600-f39f-11ea-825c-7ecf2fe1af2e.png)
+
+        터미널 창에서 raspi-config 입력 후 5.Interfacing Options 선택
 
