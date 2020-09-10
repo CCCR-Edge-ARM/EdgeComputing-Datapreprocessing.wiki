@@ -16,7 +16,15 @@
 - Pixel size : 1.12 µm x 1.12 µm
 
 <br><br>
-# Raspbian 설치
+# 얼굴인식 시스템
+### Raspbian 설치
 - Raspbian : Raspberry Pi 4 운영체제 
     - [라즈베리파이 공식 홈페이지](https://www.raspberrypi.org/downloads/raspberry-pi-os/ "라즈베리파이 공식 홈페이지")에서 Raspberry Pi OS (32-bit) with desktop 다운로드 후 압축 해제
-    - 준비된 microSD에 Raspbian을 설치하기 위해 
+    - 준비된 microSD에 Raspbian을 설치([rufus 프로그램](https://rufus.ie/)을 이용하여 설치)
+    - 설치가 완료되면 microSD를 라즈베리파이에 삽입
+### 카메라 모듈 연결
+![KakaoTalk_20200910_184931024](https://user-images.githubusercontent.com/66814895/92713972-8e85d180-f396-11ea-8c9d-36c5c7a68fbf.jpg)
+- 사진의 빨간 원이 있는 부분을 들어올린다<br>
+
+![KakaoTalk_20200910_184930567](https://user-images.githubusercontent.com/66814895/92714161-d278d680-f396-11ea-87bc-c99c314f1300.jpg)
+- 사진의 모습처럼 카메라 모듈 연결부의 파란부분이 라즈베리파이 연결부의 검은색쪽으로 한 후 연결하고 들어올렸던 부분을 눌러 고정시킨다
