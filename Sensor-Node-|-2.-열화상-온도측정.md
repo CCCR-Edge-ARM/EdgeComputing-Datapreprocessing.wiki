@@ -11,7 +11,7 @@
 - Memory : 4GB
 - Disk : microSD 16GB
 
-### 2. [SparkFun Grid-EYE Infrared Array Breakout - AMG8833](http://vctec.co.kr/product/grid-eye-%EC%A0%81%EC%99%B8%EC%84%A0-%EC%97%B4%EC%83%81-%EC%B9%B4%EB%A9%94%EB%9D%BC-%EB%AA%A8%EB%93%88-amg8833-sparkfun-grid-eye-infrared-array-breako/13246/)
+## 2. [SparkFun Grid-EYE Infrared Array Breakout - AMG8833](http://vctec.co.kr/product/grid-eye-%EC%A0%81%EC%99%B8%EC%84%A0-%EC%97%B4%EC%83%81-%EC%B9%B4%EB%A9%94%EB%9D%BC-%EB%AA%A8%EB%93%88-amg8833-sparkfun-grid-eye-infrared-array-breako/13246/)
    - Operating Voltage(Startup): 1.6V - 3.6V
    - Operating Voltage(Timekeeping): 1.5V - 3.6V
    - Current Consumption: 4.5 mA
@@ -23,7 +23,7 @@
    - 2x Qwiic Connection Ports
 <br><br>
 # 열화상 시스템
-### Raspbian 설치 및 연결
+## 1. Raspbian 설치 및 연결
 - Raspbian : Raspberry Pi 4 운영체제 
     - [라즈베리파이 공식 홈페이지](https://www.raspberrypi.org/downloads/raspberry-pi-os/ "라즈베리파이 공식 홈페이지")에서 Raspberry Pi OS (32-bit) with desktop 다운로드 후 압축 해제
     - 준비된 microSD에 Raspbian을 설치([rufus 프로그램](https://rufus.ie/)을 이용하여 설치)
@@ -54,7 +54,7 @@
 - 라즈베리파이의 IP를 입력하여 원격접속
 
 ![3](https://user-images.githubusercontent.com/66814895/94336113-77441680-001b-11eb-8b62-954827a5f371.png)
-### 열화상 카메라 연결
+## 2. 열화상 카메라 연결
 
 - 라즈베리파이의 GPIO<br>
 ![4](https://user-images.githubusercontent.com/66814895/94336079-34823e80-001b-11eb-8eb9-ee5e9163cbbd.png)
@@ -85,7 +85,7 @@ $ i2cdetect -y 1
 ```
 ![12](https://user-images.githubusercontent.com/66814895/94339285-cc8c2200-0033-11eb-9459-077060a9d9c3.png)
 
-### 열화상 카메라를 통해 열 측정
+## 3. 열화상 카메라를 통해 열 측정
 >[solved]
 >사용된 센서는 SparkFun Grid-EYE Infrared Array Breakout - AMG8833<br>
 > 이 열화상 센서가 지원하는것은 아두이노 코드 밖에 없음<br>
