@@ -87,11 +87,11 @@ $ i2cdetect -y 1
 
 ### 열화상 카메라를 통해 열 측정
 >[solved]
->사용된 센서는 SparkFun Grid-EYE Infrared Array Breakout - AMG8833
-> 이 열화상 센서가 지원하는것은 아두이노 코드 밖에 없음(이 센서 자체는 i2c통신이지만 아두이노 코드를 보면 아두이노가 읽어들인 값을 시리얼 통신으로 받아오는 형식)
+>사용된 센서는 SparkFun Grid-EYE Infrared Array Breakout - AMG8833<br>
+> 이 열화상 센서가 지원하는것은 아두이노 코드 밖에 없음(이 센서 자체는 i2c통신이지만 아두이노 코드를 보면 아두이노가 읽어들인 값을 시리얼 통신으로 받아오는 형식)<br>
 >[Sparkfun 아두이노 코드](https://github.com/sparkfun/SparkFun_GridEYE_Arduino_Library)
 >
->같은 AMG8833 열화상 센서를 사용한 카메라중 python코드를 지원하는것을 찾음
+>같은 AMG8833 열화상 센서를 사용한 카메라중 python코드를 지원하는것을 찾음<br>
 >[Adafruit_AMG88xx](https://github.com/adafruit/Adafruit_AMG88xx_python)
 
 - 필요 패키지 설치
