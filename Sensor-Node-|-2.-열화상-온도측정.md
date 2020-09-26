@@ -114,7 +114,7 @@ $ git clone https://github.com/adafruit/Adafruit_AMG88xx_python
 ```
 
 - 열 측정
-    - 사용된 코드 : [Adafruit AMG88xx](https://github.com/adafruit/Adafruit_AMG88xx_python)
+    - 사용된 코드 : [Adafruit AMG88xx](https://github.com/adafruit/Adafruit_AMG88xx_python/tree/master/examples)
     1. text로 출력
     ````bash
     $ python /home/pi/Adafruit_AMG88xx_python/examples/pixels_test.py
