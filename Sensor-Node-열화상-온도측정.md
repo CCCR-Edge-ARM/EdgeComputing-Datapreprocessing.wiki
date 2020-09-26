@@ -50,6 +50,7 @@
 <br>
 
 - 원격 접속을 할 기기에 [VNC Viewer](https://www.realvnc.com/en/connect/download/viewer/"VNC Viewer")를 설치
+
 - 라즈베리파이의 IP를 입력하여 원격접속
 
 ![3](https://user-images.githubusercontent.com/66814895/94336113-77441680-001b-11eb-8b62-954827a5f371.png)
@@ -83,7 +84,7 @@ $ ls /dev/*i2c*
 $ i2cdetect -y 1
 ```
 ![12](https://user-images.githubusercontent.com/66814895/94337939-2fc48700-0029-11eb-8b1a-a86a6d24088c.png)
-```
+
 ### 열화상 센서를 통해 열 측정
 - 필요 패키지 설치
 ```
@@ -107,5 +108,29 @@ $ sudo pip3 install scipy
 $ sudo pip install colour Adafruit_AMG88xx
 
 $ cd ~
-$ git https://github.com/adafruit/Adafruit_AMG88xx_python
+
+# 열화상 센서의 python 코드 예제
+$ git clone https://github.com/adafruit/Adafruit_AMG88xx_python
 ```
+
+- 열 측정
+    1. text로 출력
+    ````bash
+    $ python /home/pi/Adafruit_AMG88xx_python/examples/pixels_test.py
+    ````
+    ![15](https://user-images.githubusercontent.com/66814895/94338639-e0815500-002e-11eb-8258-e42e833ba3bb.png)
+
+
+   2. 이미지로 출력
+   ```
+   $ python Adafruit_AMG88xx_python/examples/thermal_cam.py
+   ```
+   - 얼굴촬영<br>
+   ![얼굴 촬영](https://user-images.githubusercontent.com/66814895/94339195-fbee5f00-0032-11eb-8b19-ccda75155e50.png)
+   -손가락 촬영<br>
+   ![손가락 촬영](https://user-images.githubusercontent.com/66814895/94339196-fd1f8c00-0032-11eb-85fc-685b12463e19.png)
+
+
+# 문제점
+1. 센서의 해상도 및 분해능이 좋지 않아 온도를 제대로 측정하는것이 힘듬
+2.센서가 제대로 고정되지 않음 -  납땜필요
