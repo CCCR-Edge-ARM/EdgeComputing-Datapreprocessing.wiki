@@ -54,14 +54,14 @@
 - 라즈베리파이의 IP를 입력하여 원격접속
 
 ![3](https://user-images.githubusercontent.com/66814895/94336113-77441680-001b-11eb-8b62-954827a5f371.png)
-### 열화상 센서 연결
+### 열화상 카메라 연결
 
 - 라즈베리파이의 GPIO<br>
 ![4](https://user-images.githubusercontent.com/66814895/94336079-34823e80-001b-11eb-8eb9-ee5e9163cbbd.png)
 
-- 센서와의 통신방식 : I2C<br>
+- 카메라와의 통신방식 : I2C<br>
 
-- 라즈베리파이와 센서 연결<br>
+- 라즈베리파이와 카메라 연결<br>
 ![4](https://user-images.githubusercontent.com/66814895/94336180-1a952b80-001c-11eb-9c51-ee8cac83fc97.png)
 
 ![제목 없음](https://user-images.githubusercontent.com/66814895/94336294-043b9f80-001d-11eb-8c99-a9f0102ccceb.png)
@@ -80,12 +80,20 @@ $ ls /dev/*i2c*
 ```
 ![11](https://user-images.githubusercontent.com/66814895/94337953-44a11a80-0029-11eb-8edd-75121ed32fb2.png)
 ```
-# 열화상 센서와 연결 확인 - 열화상센서 I2C address : 0x69
+# 열화상 센서와 연결 확인 - 열화상카메라 I2C address : 0x69
 $ i2cdetect -y 1
 ```
 ![12](https://user-images.githubusercontent.com/66814895/94339285-cc8c2200-0033-11eb-9459-077060a9d9c3.png)
 
-### 열화상 센서를 통해 열 측정
+### 열화상 카메라를 통해 열 측정
+>[solved]
+>사용된 센서는 SparkFun Grid-EYE Infrared Array Breakout - AMG8833
+> 이 열화상 센서가 지원하는것은 아두이노 코드 밖에 없음(이 센서 자체는 i2c통신이지만 아두이노 코드를 보면 아두이노가 읽어들인 값을 시리얼 통신으로 받아오는 형식)
+>[Sparkfun 아두이노 코드](https://github.com/sparkfun/SparkFun_GridEYE_Arduino_Library)
+>
+>같은 AMG8833 열화상 센서를 사용한 카메라중 python코드를 지원하는것을 찾음
+>[Adafruit_AMG88xx](https://github.com/adafruit/Adafruit_AMG88xx_python)
+
 - 필요 패키지 설치
 ```
 # 필요 패키지중 python 3.5버전이상이 필요한 패키지가 있으므로 기본 설정을 python3로 변경
