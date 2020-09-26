@@ -80,10 +80,10 @@ $ ls /dev/*i2c*
 ```
 ![11](https://user-images.githubusercontent.com/66814895/94337953-44a11a80-0029-11eb-8edd-75121ed32fb2.png)
 ```
-# 열화상 센서와 연결 확인
+# 열화상 센서와 연결 확인 - 열화상센서 I2C address : 0x69
 $ i2cdetect -y 1
 ```
-![12](https://user-images.githubusercontent.com/66814895/94337939-2fc48700-0029-11eb-8b1a-a86a6d24088c.png)
+![12](https://user-images.githubusercontent.com/66814895/94339285-cc8c2200-0033-11eb-9459-077060a9d9c3.png)
 
 ### 열화상 센서를 통해 열 측정
 - 필요 패키지 설치
