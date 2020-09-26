@@ -65,4 +65,47 @@
 
 ![제목 없음](https://user-images.githubusercontent.com/66814895/94336294-043b9f80-001d-11eb-8c99-a9f0102ccceb.png)
 
+- raspi-config에서 I2C 활성화 
 
+![10](https://user-images.githubusercontent.com/66814895/94337729-c4c68080-0027-11eb-8182-5f3da79a4901.png)
+
+- 연결확인
+```bash
+# I2C-tools 설치
+$ sudo apt-get install -y i2c-tools 
+
+# I2C 활성화 확인
+$ ls /dev/*i2c*
+```
+![11](https://user-images.githubusercontent.com/66814895/94337953-44a11a80-0029-11eb-8edd-75121ed32fb2.png)
+```
+# 열화상 센서와 연결 확인
+$ i2cdetect -y 1
+```
+![12](https://user-images.githubusercontent.com/66814895/94337939-2fc48700-0029-11eb-8b1a-a86a6d24088c.png)
+```
+### 열화상 센서를 통해 열 측정
+- 필요 패키지 설치
+```
+# 필요 패키지중 python 3.5버전이상이 필요한 패키지가 있으므로 기본 설정을 python3로 변경
+# python3을 이용하여 pip3를 설치, python3과 pip3을 python과 pip로 설정
+$ sudo apt install python3-pip -y
+
+$ sudo update-alternatives --install /usr/bin/python python /usr/bin/python3.7 1
+
+$ update-alternatives --config python
+```
+![13](https://user-images.githubusercontent.com/66814895/94337971-7d40f400-0029-11eb-8162-8d5faaeacfab.png)
+```
+$ sudo apt-get install -y build-essential python-pip python-smbus git 
+$ git clone https://github.com/adafruit/Adafruit_Python_GPIO
+
+$ cd Adafruit_Python_GPIO
+$ sudo python setup.py install
+$ sudo apt-get install -y python-scipy python-pygame
+$ sudo pip3 install scipy
+$ sudo pip install colour Adafruit_AMG88xx
+
+$ cd ~
+$ git https://github.com/adafruit/Adafruit_AMG88xx_python
+```
