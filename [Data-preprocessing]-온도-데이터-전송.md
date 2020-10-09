@@ -1,4 +1,4 @@
-# 측정된 온도 데이터 전송
+# 측정된 온도 데이터 전송 및 전처리
 
 ## Sensor Node
 Sensor Node - udp 소켓통신
