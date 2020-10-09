@@ -12,8 +12,16 @@
 - Disk : microSD 16GB
 
 ### 2. Camera Module V2
-- Sensor resolution : 3280 × 2464 pixels
-- Pixel size : 1.12 µm x 1.12 µm
+-Image SensorSony : IMX 219 PQ CMOS image sensor in a fixed-focus module.
+- Resolution : 8-megapixel
+- Still picture resolution : 3280 x 2464
+- Max image transfer rate : 1080p - 30fps (encode and decode)
+                           720p - 60fps
+- Connection to Raspberry Pi : 15-pin ribbon cable, to the dedicated 15-pin MIPI Camera Serial Interface (CSI-2)
+- Temp range Operating : -20º to 60ºStable image:  -20º to 60º
+- Lens size : 1/4”
+- Dimensions : 23.86 x 25 x 9mm
+- Weight : 3g
 
 <br><br>
 # 얼굴인식 시스템
