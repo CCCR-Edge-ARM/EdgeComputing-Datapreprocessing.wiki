@@ -1,44 +1,115 @@
-# OS Install
-## V-raptor
-### OS Version
-- [Ubuntu Server 18.04.5 arm64](http://ftp.kaist.ac.kr/ubuntu-cdimage/ubuntu-server/bionic/daily/20200810/bionic-server-arm64.iso)
-- 다운받은 OS 이미지로 부팅USB 제작
+# OpenCV Install
+### OpenCV 
+- 크로스플랫폼과 실시간 이미지 프로세싱에 중점을 둔 라이브러리<br>
+- Sensor Node에서 송신한 영상 데이터를 수신 후 처리 및 학습에 사용하기 위하여 설치
 
-![11](https://user-images.githubusercontent.com/66814895/93426444-056f1d00-f8f7-11ea-94c1-a5adb03115f6.png)
-
-- V-raptor에 PCIe 확장카드 연결 후 부팅USB 삽입
-
-### Serial 통신을 통하여 OS 설치 ( 윈도우 - 사용한 시리얼통신 프로그램 : Terra Term )
-- V-raptor에 OS를 새로 설치하기 위해서는 시리얼 통신을 할 필요가 있음
-> V-raptor의 전원을 킨 후 esc를 눌러 바이오스로 진입한 다음 Boot Manager 선택
-준비한 부팅USB를 선택하여 부팅<br>
-![2](https://user-images.githubusercontent.com/66814895/93427531-ebced500-f8f8-11ea-8f89-41611be4a4d2.png)<br><br><br>
-Install Ubuntu Server를 선택하여 OS설치 시작<br>
-![3](https://user-images.githubusercontent.com/66814895/93427626-1751bf80-f8f9-11ea-8984-ca620c15be98.png)<br><br><br>
-언어 선택<br>
-![4](https://user-images.githubusercontent.com/66814895/93427796-639cff80-f8f9-11ea-86a4-0f598ed3e78d.png)<br><br><br>
-국가 선택<br>
-![5](https://user-images.githubusercontent.com/66814895/93427841-76173900-f8f9-11ea-8544-dfb20c67971e.png)<br><br><br>
-사용 언어 선택<br>
-![6](https://user-images.githubusercontent.com/66814895/93427847-77486600-f8f9-11ea-8326-ab180e768ceb.png)<br><br><br>
-네트워크 설정 - Netplan을 수정하여 네트워크를 설정하려고 하기 때문에 지금 설정하지 않음<br>
-![7](https://user-images.githubusercontent.com/66814895/93427849-78799300-f8f9-11ea-9138-bee754f3fccb.png)<br><br><br>
-Hostname, user 등 설정<br>
-![8](https://user-images.githubusercontent.com/66814895/93427854-7adbed00-f8f9-11ea-94ea-8e11bead8d5b.png)<br><br><br>
-디스크 파티셔닝 - 디폴트 설정을 사용하여 디스크 파티셔닝<br>
-![9](https://user-images.githubusercontent.com/66814895/93427858-7b748380-f8f9-11ea-92b2-4d65a2a9901a.png)<br><br><br>
-보안 업데이트 설정 - 네트워크가 설정되어있으면 자동설치 진행<br>
-![10](https://user-images.githubusercontent.com/66814895/93427861-7ca5b080-f8f9-11ea-9cfc-e971b44bce1e.png)<br><br><br>
-설치 완료<br>
-진행되는 패키지 설치에서 아무것도 설치 X (자동으로 Openssh 설치하면 나중에 패키지 설치할 시 오류 발생)<br>
-![11](https://user-images.githubusercontent.com/66814895/93427865-7dd6dd80-f8f9-11ea-9fa5-4f712f18de4e.png)<br><br><br>
-
-- 원격접속을 위해 openssh-server 설치
-```bash
-$ apt update
-$ apt upgrade
-$ apt install openssh-server
+## OpenCV 4.2.0 설치
+### OpenCV 컴파일전 필요 패키지 설치
 ```
+# build-essential 및 cmake 설치
+$ sudo apt-get install build-essential cmake
 
+# pkg-config는 프로그램 컴파일 및 링크시 필요한 라이브러리에 대한 정보를 메타파일(확장자가 .pc 인 파일)로부터 가져오는데 사용
+$ sudo apt-get install pkg-config
 
+# 특정 포멧의 이미지 파일을 Read, Write 하기 위한 필요 패키지 설치
+$ sudo apt-get install libjpeg-dev libtiff5-dev libpng-dev
 
+# 특정 코덱의 비디오 파일을 Read, Write 하기 위한 필요 패키지 설치
+$ sudo apt-get install libavcodec-dev libavformat-dev libswscale-dev libxvidcore-dev libx264-dev libxine2-dev
+
+# Video4Linux  리눅스에서 실시간 비디오 캡처 및 비디오 디바이스 제어를 위한 API 패키지 설치
+$ sudo apt-get install libv4l-dev v4l-utils
+
+# GStreamer는 리눅스 기반에서 영상 스트리밍을 쉽게 처리할 수 있더록 만든 오픈 소스 프레임워크.
+$ sudo apt-get install libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev 
+
+# OpenCV에서 윈도우 생성 등의 GUI를 위해 gtk 또는 qt를 선택해서 사용가능하며 여기서는 gtk2를 지정
+$ sudo apt-get install libgtk2.0-dev
+
+# OpenGL 지원하기 위해 필요한 라이브러리 설치
+$ sudo apt-get install mesa-utils libgl1-mesa-dri libgtkgl2.0-dev libgtkglext1-dev  
+
+# OpenCV 최적화를 위해 사용되는 라이브러리 설치
+$ sudo apt-get install libatlas-base-dev gfortran libeigen3-dev
+
+# python 패키지는 OpenCV-Python 바인딩을 위한 패키지, Numpy는 매트릭스 연산등을 빠르게 처리
+$ sudo apt-get install python2.7-dev python3-dev python-numpy python3-numpy
+```
+### 3.2 OpenCV 컴파일 및 설치
+```
+# 소스 코드 저장 할 임시 디렉토리 생성 및 이동
+$ mkdir opencv
+$ cd opencv
+
+# OpenCV 4.1.2 소스코드를 다운 받아 압축을 풀어준다
+$ wget -O opencv.zip https://github.com/opencv/opencv/archive/4.2.0.zip
+$ unzip opencv.zip
+
+# opencv_contrib 다운 및 압축 풀어준다 ( SIFT, SURF 등을 사용하기 위해 필요 )
+$ wget -O opencv_contrib.zip https://github.com/opencv/opencv_contrib/archive/4.2.0.zip
+$ unzip opencv_contrib.zip
+
+# 두개의 디렉토리 생성 확인
+$ ls -d */
+
+# opencv-4.2.0 디렉토리로 이동하여 build 디렉토리 생상 및 build 디렉토리로 이동 ( 컴파일은 build 디렉토리에서 이루어짐 )
+$ cd opencv-4.2.0
+$ mkdir build
+$ cd build
+
+# cmake를 사용하여 OpenCV 컴파일 설정
+cmake -D CMAKE_BUILD_TYPE=RELEASE \
+-D CMAKE_INSTALL_PREFIX=/usr/local \
+-D WITH_TBB=OFF \
+-D WITH_IPP=OFF \
+-D WITH_1394=OFF \
+-D BUILD_WITH_DEBUG_INFO=OFF \
+-D BUILD_DOCS=OFF \
+-D INSTALL_C_EXAMPLES=ON \
+-D INSTALL_PYTHON_EXAMPLES=ON \
+-D BUILD_EXAMPLES=OFF \
+-D BUILD_TESTS=OFF \
+-D BUILD_PERF_TESTS=OFF \
+-D WITH_QT=OFF \
+-D WITH_GTK=ON \
+-D WITH_OPENGL=ON \
+-D OPENCV_EXTRA_MODULES_PATH=../../opencv_contrib-4.2.0/modules \
+-D WITH_V4L=ON  \
+-D WITH_FFMPEG=ON \
+-D WITH_XINE=ON \
+-D BUILD_NEW_PYTHON_SUPPORT=ON \
+-D OPENCV_GENERATE_PKGCONFIG=ON ../
+
+# make 명령을 사용하여 컴파일 시작 ( -j4 옵션을 주고 진행 )
+# python 라이브러리 빌드부분에서 오랫동안 멈춰 있으면 Ctrl +C를 눌러 중지하고 make 명령으로 다시 진행
+$ time make -j4
+
+컴파일 결과물을 설치
+$ sudo make install
+
+# /etc/ld.so.conf.d/ 디렉토리에 /usr/local/lib를 포함하는 설정파일이 있는지 확인
+$ cat /etc/ld.so.conf.d/*
+
+```
+### Python
+```
+# python 2 와 python 3에서 OpenCV 버전이 출력되는지 확인
+$ python
+
+Python 2.7.16 (default, Oct 10 2019, 22:02:15) 
+[GCC 8.3.0] on linux2
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import cv2
+>>> cv2.__version__
+'4.2.0'
+
+$ python3
+
+Python 3.7.3 (default, Apr  3 2019, 05:39:12) 
+[GCC 8.2.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import cv2
+>>> cv2.__version__
+'4.2.0
+```
