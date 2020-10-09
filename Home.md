@@ -13,7 +13,7 @@
 - OS : Raspberry Pi OS (32-bit) with desktop
 
 ### 2. [Camera Module V2](https://www.eleparts.co.kr/goods/view?no=3824792)
--Image SensorSony : IMX 219 PQ CMOS image sensor in a fixed-focus module.
+- Image SensorSony : IMX 219 PQ CMOS image sensor in a fixed-focus module.
 - Resolution : 8-megapixel
 - Still picture resolution : 3280 x 2464
 - Max image transfer rate : 1080p - 30fps (encode and decode)
