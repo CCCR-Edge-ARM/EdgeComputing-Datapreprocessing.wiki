@@ -180,7 +180,7 @@ while True:
 				user = names[id]
 				confidence = "  {0}%".format(round(100 - confidence))
 
-				# 얼굴 인식 될 시 온도 데이터 송신
+				# 얼굴 인식 될 시 온도 데이터 수신
 				data2, addr = sock2.recvfrom(1024)
 				# 수신한 온도데이터 디코딩
 				thermal = data2.decode()
